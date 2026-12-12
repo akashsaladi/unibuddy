@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTRA VOYAGE | Beyond the Horizon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #02040a;
+            --text-main: #d1d5db;
+            --accent-glow: rgba(173, 216, 230, 0.3);
+            --transition-slow: all 2s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            scrollbar-width: none; /* Hide scrollbar Firefox */
+        }
+
+        body::-webkit-scrollbar {
+            display: none; /* Hide scrollbar Chrome/Safari */
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 100;
+            letter-spacing: 0.3em;
+            font-size: 10px;
+            text-transform: uppercase;
+            opacity: 0.6;
+        }
+
+        /* Section Layout */
+        section {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        /* Video Backgrounds */
+        .video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(0.6) contrast(1.1);
+            transition: var(--transition-slow);
+            scale: 1.1; /* Slight scale to allow for subtle movement */
+        }
+
+        /* Text Integration */
+        .content {
+            text-align: center;
+            z-index: 10;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-weight: 100;
+            font-size: clamp(2rem, 5vw, 4rem);
+            letter-spacing: 1.2em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            opacity: 0;
+            filter: blur(10px);
+            transform: translateY(20px);
+            transition: var(--transition-slow);
+        }
+
+        p {
+            font-weight: 300;
+            font-size: clamp(0.8rem, 2vw, 1.1rem);
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            color: #9ca3af;
+            opacity: 0;
+            filter: blur(10px);
+            transform: translateY(20px);
+            transition: var(--transition-slow);
+            transition-delay: 0.5s;
+        }
+
+        /* Active State for Scroll Animations */
+        section.active h1, 
+        section.active p {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+
+        /* Subtle overlay to merge video with dark theme */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, transparent 20%, var(--bg-dark) 120%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* CTA Button */
+        .cta {
+            margin-top: 40px;
+            display: inline-block;
+            padding: 15px 40px;
+            border: 1px solid rgba(209, 213, 219, 0.3);
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 10px;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            transition: all 1s ease;
+            opacity: 0;
+            filter: blur(5px);
+            transition: var(--transition-slow);
+        }
+
+        section.active .cta {
+            opacity: 0.6;
+            filter: blur(0);
+        }
+
+        .cta:hover {
+            background: var(--text-main);
+            color: var(--bg-dark);
+            opacity: 1;
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div>Astra Voyage</div>
+        <div>Manifest</div>
+    </nav>
+
+    <!-- Section 1: The Arrival -->
+    <section id="hero">
+        <div class="overlay"></div>
+        <video class="video-bg" autoplay muted loop playsinline>
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-slow-motion-of-a-starry-night-sky-and-nebula-34559-large.mp4" type="video/mp4">
+        </video>
+        <div class="content">
+            <h1>Astra Voyage</h1>
+            <p>The silence of the infinite awaits</p>
+        </div>
+    </section>
+
+    <!-- Section 2: The Experience -->
+    <section id="experience">
+        <div class="overlay"></div>
+        <video class="video-bg" autoplay muted loop playsinline>
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-flying-through-a-star-field-in-space-23333-large.mp4" type="video/mp4">
+        </video>
+        <div class="content">
+            <h1>Weightless</h1>
+            <p>Leave the gravity of the known behind</p>
+        </div>
+    </section>
+
+    <!-- Section 3: The Destination -->
+    <section id="destination">
+        <div class="overlay"></div>
+        <video class="video-bg" autoplay muted loop playsinline>
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-slow-motion-of-a-galaxy-rotating-in-space-34557-large.mp4" type="video/mp4">
+        </video>
+        <div class="content">
+            <h1>Odyssey</h1>
+            <p>Journey to the edge of light</p>
+            <a href="#" class="cta">Reserve Passage</a>
+        </div>
+    </section>
+
+    <script>
+        // Intersection Observer to trigger animations on scroll
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                } else {
+                    entry.target.classList.remove('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Subtle Parallax effect for videos
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            document.querySelectorAll('.video-bg').forEach((video, index) => {
+                const speed = 0.05;
+                video.style.transform = `translateY(${scrolled * speed * (index + 1) * -1}px) scale(1.1)`;
+            });
+        });
+    </script>
+</body>
+</html>
